@@ -6,3 +6,5 @@ header>a,h1,h2{font-family:Georgia,serif;color:var(--gold)}header>a{font-size:1.
 main{padding-block:clamp(1.4rem,5vw,3rem)}article{background:var(--panel);border:1px solid var(--line);border-radius:1rem;padding:clamp(1.15rem,4vw,2.3rem);box-shadow:0 .7rem 2.4rem #10090450}
 h1{font-size:clamp(2rem,6vw,3rem);line-height:1.12;margin:0 0 1rem}h2{font-size:1.35rem;line-height:1.25;margin:1.5rem 0 .35rem}p{margin:.55rem 0 1rem}ol{padding-inline-start:1.45rem}li+li{margin-top:.5rem}
 .button{display:inline-block;background:var(--gold);color:#25180e;border-radius:.55rem;padding:.65rem 1rem;font-weight:750;text-decoration:none}footer{color:var(--muted);padding-bottom:1.5rem;font-size:.9rem}
+.email-actions{display:flex;flex-wrap:wrap;gap:.65rem;margin:1.25rem 0 .35rem}.button-secondary{background:transparent;color:var(--ink);border:1px solid var(--gold);font:inherit;font-weight:700;cursor:pointer}.button:hover{filter:brightness(1.08);text-decoration:none}.copy-status{min-height:1.5em;color:var(--gold);font-size:.9rem;margin:.2rem 0 .7rem}
+@media(max-width:34rem){.email-actions{display:grid;grid-template-columns:1fr}.email-actions .button{width:100%;text-align:center}}

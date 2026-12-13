@@ -1,17 +1,46 @@
 <!doctype html>
 <html lang="en">
-<head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Delete your account | Morris Legends</title><link rel="stylesheet" href="support.css"></head>
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Delete your account | Morris Legends</title><link rel="stylesheet" href="support.css">
+</head>
 <body>
 <header><a href="index.html">Morris Legends</a><nav aria-label="Support"><a href="privacy-policy.html">Privacy Policy</a><a href="account-deletion.html">Account Deletion</a><a href="contact.html">Contact</a></nav></header>
-<main><article><h1>Delete your account</h1>
-<p>Request deletion of your Morris Legends Guest or Google-linked account and associated data, even if you no longer have the game.</p>
-<p><a class="button" href="mailto:morrislegends.official@gmail.com?subject=Morris%20Legends%20account%20deletion&amp;body=I%20request%20deletion%20of%20my%20Morris%20Legends%20account%20and%20associated%20data.">Request account deletion by email</a></p>
-<p>You can also write to <a href="mailto:morrislegends.official@gmail.com">morrislegends.official@gmail.com</a> with the subject <strong>Morris Legends account deletion</strong>.</p>
-<h2>What happens next</h2>
-<ol><li>Say whether you played as a Guest or used Google. Include your nickname if you remember it.</li><li>Support verifies ownership before processing the request. If you can no longer access a Guest account, mention that in your email.</li><li>Support will email you the outcome.</li></ol>
-<p>Never send passwords, sign-in codes, authentication tokens or identity documents.</p>
-<h2>What deletion covers</h2>
-<p>Your Morris Legends sign-in record, profile, social connections, rating, achievements and personally identifying match data. Other players' aggregate statistics can remain. Your Google Account is separate. Production backup and log retention periods remain under review.</p>
+<main><article>
+  <h1>Delete your account</h1>
+  <p>Request deletion of a Guest or Google-linked account and associated data.</p>
+  <section class="email-actions" aria-label="Email support">
+    <a class="button" href="https://mail.google.com/mail/?view=cm&amp;fs=1&amp;to=morrislegends.official%40gmail.com&amp;su=Morris%20Legends%20account%20deletion&amp;body=Hello%20Morris%20Legends%20Support%2C%0A%0AI%20request%20deletion%20of%20my%20Morris%20Legends%20account%20and%20associated%20personal%20data.%0A%0AI%20played%20as%20%5BGuest%20or%20Google-linked%5D.%20My%20nickname%20is%20%5Bnickname%2C%20if%20known%5D.%0A%0APlease%20tell%20me%20how%20to%20verify%20ownership.%0A%0AI%20understand%20that%20support%20will%20verify%20ownership%20before%20processing%20this%20request.">Open Gmail</a>
+    <a class="button button-secondary" href="mailto:morrislegends.official@gmail.com?subject=Morris%20Legends%20account%20deletion&amp;body=Hello%20Morris%20Legends%20Support%2C%0A%0AI%20request%20deletion%20of%20my%20Morris%20Legends%20account%20and%20associated%20personal%20data.%0A%0AI%20played%20as%20%5BGuest%20or%20Google-linked%5D.%20My%20nickname%20is%20%5Bnickname%2C%20if%20known%5D.%0A%0APlease%20tell%20me%20how%20to%20verify%20ownership.">Open Email App</a>
+    <button class="button button-secondary" id="copy-email" type="button" data-email="morrislegends.official@gmail.com">Copy Email Address</button>
+  </section>
+  <p id="copy-status" class="copy-status" role="status" aria-live="polite"></p>
+  <h2>What happens next</h2>
+  <ol><li>State whether you played as a Guest or used Google.</li><li>Support verifies account ownership.</li><li>Verified in-app deletion starts immediately; website/email requests target completion within 30 days after verification.</li></ol>
+  <p>Personal account, profile, social connections and identifying match data are removed. Other players' aggregate statistics may remain. Backup and security-log retention periods are being verified.</p>
+  <p>Never send passwords, sign-in codes, authentication tokens or identity documents.</p>
 </article></main>
-<footer>Morris Legends Support</footer></body></html>
+<footer>Morris Legends Support</footer>
+<script>
+  document.getElementById('copy-email').addEventListener('click', async () => {
+    const email = document.getElementById('copy-email').dataset.email;
+    const status = document.getElementById('copy-status');
+    try {
+      await navigator.clipboard.writeText(email);
+      status.textContent = 'Email address copied.';
+    } catch (_) {
+      const field = document.createElement('textarea');
+      field.value = email;
+      field.setAttribute('readonly', '');
+      field.style.position = 'fixed';
+      field.style.opacity = '0';
+      document.body.appendChild(field);
+      field.select();
+      const copied = document.execCommand('copy');
+      field.remove();
+      status.textContent = copied ? 'Email address copied.' : 'Copy was unavailable. Please select the support address from the Contact page.';
+    }
+  });
+</script>
+</body>
+</html>
